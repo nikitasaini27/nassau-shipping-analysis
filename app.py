@@ -1,3 +1,4 @@
+import os
 import sys
 sys.path.append("src")
 
@@ -10,7 +11,8 @@ st.set_page_config(page_title="Nassau Candy | Shipping Efficiency", page_icon="�
 st.title("🚚 Nassau Candy Distributor: Shipping Efficiency Dashboard")
 st.caption("How long does it take from order date to ship date? Fewer days is better.")
 
-df = pd.read_csv(CLEAN_FILE, parse_dates=["Order Date", "Ship Date"])
+source = CLEAN_FILE if os.path.exists(CLEAN_FILE) else st.secrets["DATA_URL"]
+df = pd.read_csv(source, parse_dates=["Order Date", "Ship Date"])
 
 # ---------- Filters ----------
 st.sidebar.header("🔎 Filters")
